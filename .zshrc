@@ -61,3 +61,5 @@ source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Hermes Agent — ensure ~/.local/bin is on PATH
 export PATH="$HOME/.local/bin:$PATH"
+# Enlace a herramientas CLI de Calibre
+export PATH="/Applications/calibre.app/Contents/MacOS:$PATH"
