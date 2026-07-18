@@ -273,3 +273,43 @@ publico: true
 - canal: telegram
 - origen: cron
 - nota: resumen diario generado y entregado correctamente
+
+## 2026-07-18 — Snapshot previa y hardening de Hermes
+
+### Contexto
+Se realizó una snapshot preventiva antes de corregir inconsistencias en la capa local de Hermes dentro de `~/Documents/dotfiles/hermes`, con el objetivo de poder revertir al último estado funcional conocido en caso de fallo.
+
+### Snapshot y rollback
+- Rama de seguridad creada: `backup/pre-hermes-hardening-2026-07-18`
+- Tag de restauración creado: `pre-hermes-hardening-2026-07-18`
+- Backup local de privados generado en `~/Downloads/hermes-backups/`
+- Backup verificado con contenido de:
+  - `~/Documents/dotfiles/hermes/privado/`
+  - `~/.hermes/config.yaml`
+  - `~/.hermes/.env`
+  - `~/.hermes/auth.json`
+  - `~/Library/LaunchAgents/ai.hermes.gateway.plist`
+
+### Cambios aplicados
+- Se confirmó que el cron real usa `~/Documents/dotfiles/hermes/resumen_diario.py`.
+- Se eliminó la duplicidad funcional de `hermes/scripts/resumen_diario.py`, dejándolo como wrapper mínimo.
+- Se dejó `hermes/skills/skill_resumen.py` como implementación canónica.
+- Se mantuvo `hermes/skills/skillresumen.py` solo como shim/alias de compatibilidad.
+- Se regeneró la definición launchd del gateway con `hermes gateway start`.
+
+### Validación
+- `python3 resumen_diario.py` respondió correctamente con resumen estructurado.
+- La importación de `ResumenTextoSkill` funcionó correctamente.
+- `hermes gateway status` confirmó:
+  - definición coincidente con la instalación actual,
+  - servicio supervisado por launchd,
+  - autoarranque y autoreinicio disponibles.
+- `hermes` respondió normalmente en prueba de chat.
+- `git status --short` quedó limpio en la rama `main`.
+
+### Incidencias observadas
+- Se detectó un clon accidental anidado dentro de `~/Documents/dotfiles/zsh-apple-silicon-copilot/`; se movió fuera del repo principal.
+- Se detectó ruido de archivos compilados `__pycache__/` / `*.pyc`; conviene excluirlos en `.gitignore` en una limpieza posterior.
+
+### Estado final
+Sistema estable, gateway alineado con Hermes actual, repo limpio en `main`, snapshot y rollback documentados.
