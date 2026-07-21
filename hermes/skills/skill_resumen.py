@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
 Skill: resumen_texto
-
-Genera un resumen estructurado en español usando el modelo local MLX.
-Prioriza una salida directa, sin cadena de razonamiento visible.
+Genera un resumen estructurado usando el modelo local MLX (Qwen3.5).
+Ajustado para desactivar el bloque <think> nativo de Qwen3.5 vía
+chat_template_kwargs, y para blindar el parseo contra razonamiento
+que se filtre en el contenido.
 """
-
 from __future__ import annotations
-
 import re
 from typing import Optional
 
@@ -18,13 +17,23 @@ from .base import Skill
 MLX_URL = "http://localhost:8000/v1/chat/completions"
 DEFAULT_MODEL_ID = "mlx-community/Qwen3.5-4B-OptiQ-4bit"
 
-_RE_THINK = re.compile(r"<think>.*?</think>", re.DOTALL)
+THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+REQUIRED_HEADERS = ["## Resumen general", "## Puntos clave", "## Acciones sugeridas"]
 
 
-def _limpiar_texto(texto: str) -> str:
-    texto = _RE_THINK.sub("", texto or "").strip()
-    texto = texto.replace("<think>", "").replace("</think>", "").strip()
-    return texto
+def _normalizar_resumen(texto: str) -> str:
+    """Limpia razonamiento residual y valida estructura mínima."""
+    if not texto:
+        return ""
+    limpio = THINK_BLOCK_RE.sub("", str(texto)).strip()
+    # Por si quedó un </think> colgante sin apertura (bug conocido de Qwen3.5
+    # cuando thinking se corta a mitad de generación).
+    limpio = re.sub(r"</?think>", "", limpio, flags=re.IGNORECASE).strip()
+    if not limpio or "ERROR_FORMATO" in limpio:
+        return ""
+    if not all(header in limpio for header in REQUIRED_HEADERS):
+        return ""
+    return limpio
 
 
 class ResumenTextoSkill(Skill):
@@ -35,7 +44,7 @@ class ResumenTextoSkill(Skill):
         self,
         input_text: str,
         *,
-        max_tokens: int = 512,
+        max_tokens: int = 1400,  # margen extra por si el server ignora enable_thinking
         modelo_id: Optional[str] = None,
         extra_instrucciones: str = "",
     ) -> str:
@@ -46,15 +55,15 @@ class ResumenTextoSkill(Skill):
         model_id = modelo_id or DEFAULT_MODEL_ID
 
         instruccion = (
-            "Eres un asistente ejecutivo. "
-            "Siempre respondes en español. "
-            "Responde solo con el contenido solicitado, sin explicaciones previas. "
-            "No muestres razonamiento interno. "
-            "Usa Markdown con exactamente estas tres secciones:\n"
+            "Eres un asistente ejecutivo. Responde solo en español. "
+            "No muestres razonamiento interno, análisis, pasos, borradores, ni 'Thinking Process'. "
+            "No incluyas explicaciones previas, metatexto, ni secciones extra. "
+            "Devuelve únicamente el resumen final con exactamente estas tres secciones y en este orden:\n"
             "## Resumen general\n"
             "## Puntos clave\n"
             "## Acciones sugeridas\n"
-            "Máximo 3 viñetas por sección."
+            "Cada sección debe tener máximo 3 viñetas. "
+            "Si no puedes cumplir esto, responde solo: ERROR_FORMATO"
         )
 
         if extra_instrucciones:
@@ -62,6 +71,8 @@ class ResumenTextoSkill(Skill):
 
         messages = [
             {"role": "system", "content": instruccion},
+            # Se deja /no_think como respaldo legado; el control real es
+            # chat_template_kwargs.enable_thinking abajo.
             {"role": "user", "content": texto + "\n\n/no_think"},
         ]
 
@@ -69,7 +80,14 @@ class ResumenTextoSkill(Skill):
             "model": model_id,
             "messages": messages,
             "max_tokens": max_tokens,
-            "temperature": 0.2,
+            "temperature": 0.0,
+            "top_p": 0.8,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "stream": False,
+            # Parámetro estándar OpenAI-compatible para chat templates Qwen3.x
+            # que soportan thinking toggle (vLLM, SGLang, mlx-lm >= reciente).
+            "chat_template_kwargs": {"enable_thinking": False},
         }
 
         async with httpx.AsyncClient(
@@ -82,26 +100,32 @@ class ResumenTextoSkill(Skill):
         choice = (data.get("choices") or [{}])[0]
         msg = choice.get("message") or {}
 
-        contenido = _limpiar_texto(msg.get("content", ""))
+        candidatos = [
+            msg.get("content", ""),
+            choice.get("text", ""),
+            msg.get("reasoning", ""),
+            data.get("output", ""),
+            data.get("content", ""),
+            str(msg),
+            str(choice),
+            str(data),
+        ]
 
-        if not contenido:
-            reasoning = _limpiar_texto(msg.get("reasoning", ""))
-            if reasoning and "## " in reasoning:
-                contenido = reasoning
+        for candidato in candidatos:
+            texto_valido = _normalizar_resumen(candidato)
+            if texto_valido:
+                return texto_valido
 
-        if not contenido:
-            texto_plano = _limpiar_texto(str(msg))
-            if "## " in texto_plano:
-                contenido = texto_plano
-
-        if not contenido:
-            return (
-                "⚠️ El modelo no devolvió contenido utilizable.\n"
-                "Verifica que MLX responda bien en :8000 y que Qwen3.5 esté activo.\n"
-                "Prueba: curl -s http://127.0.0.1:8000/v1/models"
-            )
-
-        return contenido
+        return (
+            "## Resumen general\n"
+            "- No se pudo obtener un resumen final válido.\n\n"
+            "## Puntos clave\n"
+            "- El modelo devolvió formato inconsistente o razonamiento interno.\n"
+            "- La sanitización descartó la salida no válida.\n\n"
+            "## Acciones sugeridas\n"
+            "- Reintentar con menos contexto o un modelo más estable.\n"
+            "- Probar temporalmente otro modelo local."
+        )
 
 
 SkillClass = ResumenTextoSkill

@@ -274,6 +274,7 @@ publico: true
 - origen: cron
 - nota: resumen diario generado y entregado correctamente
 
+<<<<<<< HEAD
 ## 2026-07-18 — Snapshot previa y hardening de Hermes
 
 ### Contexto
@@ -313,3 +314,157 @@ Se realizó una snapshot preventiva antes de corregir inconsistencias en la capa
 
 ### Estado final
 Sistema estable, gateway alineado con Hermes actual, repo limpio en `main`, snapshot y rollback documentados.
+=======
+## 2026-06-20 08:00:18 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-06-23 08:00:06 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-06-24 08:00:48 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-06-27 08:00:10 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-06-28 08:00:53 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-06-29 08:00:06 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-06-30 08:00:06 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-01 08:51:27 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-02 09:09:40 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-03 09:05:28 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-04 08:00:56 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-05 08:00:42 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-06 08:49:01 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-07 08:38:22 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-08 09:05:16 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-09 08:00:47 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-10 08:00:36 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-11 08:00:23 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-12 08:00:07 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-13 08:00:55 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-14 08:00:04 — resumen-diario
+
+- resultado: ok
+- canal: telegram
+- origen: cron
+- nota: resumen diario generado y entregado correctamente
+
+## 2026-07-14 — resumen-diario pausado
+
+- estado: pausado temporalmente
+- motivo: no se utiliza por ahora
+- acción: wrapper y script neutralizados
+>>>>>>> cd9e543 (snapshot: estado previo a hardening de Hermes 2026-07-18)
