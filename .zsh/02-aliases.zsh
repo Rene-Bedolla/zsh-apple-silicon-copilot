@@ -2,7 +2,7 @@
 # ==============================================================================
 # ARCHIVO: 02-aliases.zsh
 # PROPÓSITO: Atajos de teclado y comandos de uso frecuente (VERSIÓN PÚBLICA)
-# ÚLTIMA REVISIÓN: 2026-05-05
+# ÚLTIMA REVISIÓN: 2026-07-20
 # ==============================================================================
 
 # ─── Sistema y Homebrew ───────────────────────────────────────────────────────
@@ -56,6 +56,11 @@ alias xsand="cd /Volumes/T7/Developer/Xcode/Sandbox"
 # Dashboard: http://192.168.1.243:8421  |  Proxy NAS: https://renbedolla.synology.me/hermes
 # Docs: ~/Documents/dotfiles/hermes/README.md
 
+# ── Recuperación de contexto de Hermes ────────────────────────────────────────
+# Ejecuta el script que compila el contexto actual del harness (config, status,
+# cronjobs, features.json, etc.) en un archivo .txt para pegar en LLMs externos.
+alias hermes-context='bash ~/Documents/dotfiles/hermes/scripts/recuperar-contexto-hermes.sh'
+
 # ── Ciclo de vida del harness ─────────────────────────────────────────────────
 alias hermes-init='bash ~/Documents/dotfiles/hermes/init.sh'
 alias hermes-tareas='python3 ~/Documents/dotfiles/hermes/agents/orchestrator.py --listar'
@@ -85,9 +90,8 @@ alias hermes-dashboard-off='() {
   local PIDS
   PIDS=$(lsof -ti tcp:8421 2>/dev/null)
   if [[ -n "$PIDS" ]]; then
-    # Matar cada PID en loop — lsof puede devolver varios en líneas separadas
     echo "$PIDS" | xargs -r kill -9 2>/dev/null
-    sleep 2  # dar tiempo al kernel para liberar el socket
+    sleep 2
   fi
   if lsof -ti tcp:8421 >/dev/null 2>&1; then
     echo "❌ No se pudo liberar :8421"
@@ -97,7 +101,6 @@ alias hermes-dashboard-off='() {
 }'
 alias hermes-dashboard-status='lsof -ti tcp:8421 &>/dev/null && echo "✅ Dashboard activo en :8421" || echo "🔴 Dashboard inactivo"'
 alias hermes-dashboard-log='tail -40 /tmp/hermes-dashboard.log'
-
 
 # HERMES — Gateway / Kill Switch
 alias hermes-gateway-on='hermes gateway start'
@@ -111,49 +114,19 @@ alias hermes-gateway-status='hermes gateway status'
 # hermes-mlx-stop    → apaga el servidor MLX en :8000
 # hermes-model-status→ muestra provider/modelo activo
 
-# ── HERMES — Inbox Obsidian (~/Notas/Notas) ───────────────────────────────────
+# ── HERMES — Inbox Obsidian (~/Notas/Notas) con render en glow ────────────────
 # Muestra las notas pendientes del Inbox (estado: pendiente, tag: inbox)
 # usando el skill procesar_inbox_obsidian de tu harness local.
+# Si glow no está disponible, hace fallback a cat (alias de bat).
 #
 # Uso:
 #   hermes-inbox         # lista 10 notas pendientes como máximo
 #   hermes-inbox 5       # lista 5 notas pendientes
 #   hermes-inbox 20      # lista 20 notas (si existen)
-#
-# La salida es Markdown, apta para copiar a Obsidian o para pipear a glow/bat.
 
 hermes-inbox() {
   local max="${1:-10}"
 
-  # Asegurar que el argumento es un número entero positivo
-  if [[ ! "$max" =~ '^[0-9]+$' ]]; then
-    echo "Uso: hermes-inbox [N]" >&2
-    echo "  N = número máximo de notas a listar (por defecto 10)" >&2
-    return 1
-  fi
-
-  # Ejecutar el skill desde la raíz del repo hermes
-  (
-    cd ~/Documents/dotfiles || exit 1
-    PYTHONPATH=. python3 -m hermes.skills.run_skill procesar_inbox_obsidian <<< "$max"
-  )
-}
-
-# ── HERMES — Inbox Obsidian con glow ──────────────────────────────────────────
-# Muestra las notas pendientes del Inbox (~//Notas/Notas) usando el skill
-# procesar_inbox_obsidian y las renderiza en Markdown con glow por defecto.
-#
-# Uso:
-#   hermes-inbox         # lista 10 notas
-#   hermes-inbox 5       # lista 5 notas
-#   hermes-inbox 20      # lista 20 notas
-#
-# Si glow no está disponible, hace fallback a cat (alias de bat).
-
-hermes-inbox() {
-  local max="${1:-10}"
-
-  # Validar que N sea entero positivo
   if [[ ! "$max" =~ '^[0-9]+$' ]]; then
     echo "Uso: hermes-inbox [N]" >&2
     echo "  N = número máximo de notas a listar (por defecto 10)" >&2
