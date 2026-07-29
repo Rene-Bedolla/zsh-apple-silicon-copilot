@@ -23,7 +23,7 @@ function mlx-update() {
         listar|"")
             echo ""
             echo "  ╔══════════════════════════════════════════════════════╗"
-            echo "  ║   🤖  MLX Models Manager — HERMES Harness           ║"
+            echo "  ║   🤖  MLX Models Manager — HERMES Harness            ║"
             echo "  ╚══════════════════════════════════════════════════════╝"
             echo ""
 
