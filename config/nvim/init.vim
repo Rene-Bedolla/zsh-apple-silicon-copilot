@@ -1,141 +1,132 @@
-" ══════════════════════════════════════════════════════════════
-" ARCHIVO: init.vim
-" PROPÓSITO: Configuración principal de Neovim — René Bedolla
-" COMPATIBLE: Neovim 0.9+ (Apple Silicon M4 / MacBook Air M1)
-" GESTOR DE PLUGINS: vim-plug
-" ÚLTIMA REVISIÓN: 2026-05-04
-" ══════════════════════════════════════════════════════════════
+syntax enable " Activa los colores en la sintaxis
+filetype indent plugin on
 
-" ── Apariencia y comportamiento base ──────────────────────────
-syntax enable                   " Resaltado de sintaxis
-filetype indent plugin on       " Detección de tipo de archivo
+set number " Muestra los números
+set mouse=a " Activa el mouse
+set numberwidth=1
+set clipboard=unnamed
+set showcmd " Muestra la consola del sistema
+set ruler " Muestra la regla
+set encoding=utf-8 " Para utilizar caracteres como ñ
+set showmatch
+set showmode
+set sw=2
+set relativenumber " Muestra la numeración relativa a la posición del cursor
+set laststatus=2
+set smartindent " Agrega tabulaciones inteligentes
+set wrap " Corta las líneas para que se visualice en pantalla
+set incsearch " Busca los términos en forma incremental
+set hlsearch " Resalta los caracteres coincidentes con la búsqueda
+set ignorecase " Ignora en las búsquedas mayúsculas y minúsculas
+" set list " Agregar $ a cada salto de línea
+set cursorline " Muestra la línea sobre la que está el cursor
+set nocompatible " Ignora incompatibilidad con VI
+set undofile
+set undodir=~/.vim/undodir
+set termguicolors
+set laststatus=2
+set rtp+=/usr/local/opt/fzf
+set noswapfile " No crea los swapfiles
+set nobackup " No crea copias de seguridad
+set bs=indent,eol,start " backspace over everything en insert mode
 
-set number                      " Números de línea absolutos
-set relativenumber              " Números relativos al cursor
-set numberwidth=1               " Ancho mínimo de columna de números
-set cursorline                  " Resalta línea actual
-set scrolloff=999               " Modo máquina de escribir: cursor centrado
-set sidescrolloff=5             " Margen lateral
+" ═══════════════════════════════════════════════════════════
+" MODO MÁQUINA DE ESCRIBIR (Typewriter Mode)
+" Cursor siempre centrado verticalmente al escribir
+" ═══════════════════════════════════════════════════════════
+set scrolloff=999          " Mantiene cursor centrado (valor alto = más centrado)
+set sidescrolloff=5        " Centrado horizontal opcional (margen lateral)
 
-" ── Codificación y visualización ──────────────────────────────
-set encoding=utf-8              " Soporte para ñ y caracteres especiales
-set showcmd                     " Muestra comandos en curso
-set ruler                       " Muestra posición del cursor
-set showmatch                   " Resalta paréntesis/llave coincidente
-set showmode                    " Muestra modo actual (INSERT, VISUAL, etc.)
-set wrap                        " Corta líneas largas visualmente
-
-" ── Búsqueda ──────────────────────────────────────────────────
-set incsearch                   " Búsqueda incremental mientras escribes
-set hlsearch                    " Resalta coincidencias
-set ignorecase                  " Ignora mayúsculas/minúsculas
-set smartcase                   " Respeta mayúsculas si las escribes explícitamente
-
-" ── Indentación ───────────────────────────────────────────────
-set sw=2                        " Ancho de sangría: 2 espacios
-set smartindent                 " Sangría inteligente por contexto
-
-" ── Archivos e historial ──────────────────────────────────────
-set noswapfile                  " Sin archivos .swp
-set nobackup                    " Sin copias de seguridad automáticas
-set undofile                    " Historial de deshacer persistente entre sesiones
-set undodir=~/.config/nvim/undodir  " Ruta local, no se sube al repo
-
-" ── Portapapeles e integración macOS ──────────────────────────
-set clipboard=unnamed           " Integración con portapapeles del sistema
-set mouse=a                     " Soporte completo de ratón
-set bs=indent,eol,start         " Backspace sobre todo en modo inserción
-
-" ── Compatibilidad ────────────────────────────────────────────
-set nocompatible                " Sin compatibilidad con vi clásico
-set laststatus=2                " Barra de estado siempre visible
-
-" ── Colores y terminal ────────────────────────────────────────
-set termguicolors               " Colores true color
-if $TERM_PROGRAM =~ "iTerm"
-  set termguicolors
-endif
-let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
-let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
-
-" ── FZF (Homebrew Apple Silicon — /opt/homebrew) ──────────────
-if isdirectory('/opt/homebrew/opt/fzf')
-  set rtp+=/opt/homebrew/opt/fzf
-endif
-
-" ══════════════════════════════════════════════════════════════
-" PLUGINS — vim-plug
-" ══════════════════════════════════════════════════════════════
 call plug#begin('~/.local/share/nvim/plugged')
 
-" Tema visual
 Plug 'morhetz/gruvbox'
-
-" Navegación y movimiento
 Plug 'easymotion/vim-easymotion'
-Plug 'christoomey/vim-tmux-navigator'
-
-" Árbol de archivos
 Plug 'scrooloose/nerdtree'
-
-" Autocompletado inteligente (usa Node.js, no Python)
+Plug 'christoomey/vim-tmux-navigator'
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
-
-" Barra de estado
 Plug 'vim-airline/vim-airline'
-
-" Soporte JavaScript y TypeScript
 Plug 'pangloss/vim-javascript'
 Plug 'leafgarland/typescript-vim'
-
-" Autocompletado de paréntesis y llaves
 Plug 'tmsvg/pear-tree'
 
 call plug#end()
 
-" ══════════════════════════════════════════════════════════════
-" CONFIGURACIÓN DE PLUGINS
-" ══════════════════════════════════════════════════════════════
+if $TERM_PROGRAM =~ "iTerm"
+  set termguicolors
+endif
 
-" ── Tema gruvbox ──────────────────────────────────────────────
+let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
+let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
+
 colorscheme gruvbox
 let g:gruvbox_contrast_dark = "hard"
 
-" ── NERDTree ──────────────────────────────────────────────────
-let NERDTreeQuitOnOpen = 1      " Cierra NERDTree al abrir un archivo
+let mapleader=" "
 
-" ── vim-airline ───────────────────────────────────────────────
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#formatter = 'default'
-let g:airline_section_c = '%f'                    " nombre de archivo
-let g:airline_section_z = '%L líneas  %{airline#util#wrap(airline#parts#ffenc(),0)}'
-" ══════════════════════════════════════════════════════════════
-" ATAJOS DE TECLADO (Leader = Espacio)
-" ══════════════════════════════════════════════════════════════
-let mapleader = " "
 
-" ── Navegación rápida ─────────────────────────────────────────
-nmap <Leader>s  <Plug>(easymotion-s2)
-nmap <Leader>nt :NERDTreeFind<CR>
-nmap <Leader>fs :FZF<CR>
+" ═══════════════════════════════════════════════════════════
+" EXPLORADOR DOBLE: netrw + NERDTree
+" netrw = nativo y ligero
+" NERDTree = más tipo IDE
+" ═══════════════════════════════════════════════════════════
 
-" ── Guardar y salir ───────────────────────────────────────────
-nmap <Leader>w  :w<CR>
-nmap <Leader>q  :q<CR>
+let g:netrw_banner = 0
+let g:netrw_liststyle = 3
+let g:netrw_winsize = 30
+let g:netrw_browse_split = 4
+let g:netrw_altv = 1
+let g:netrw_keepdir = 0
+let g:netrw_list_hide = '\.DS_Store$,\.git$,__pycache__$,node_modules$'
+let g:netrw_show_hidden = 1
+
+function! ToggleNetrw() abort
+  if exists('t:netrw_open') && t:netrw_open
+    let t:netrw_open = 0
+    silent! close
+  else
+    let t:netrw_open = 1
+    Lexplore %:p:h
+  endif
+endfunction
+
+let g:NERDTreeQuitOnOpen = 0
+let g:NERDTreeShowHidden = 1
+let g:NERDTreeWinSize = 30
+let g:NERDTreeIgnore = ['\.DS_Store$', '__pycache__$', 'node_modules$', '\.git$']
+
+function! ToggleNERDTree() abort
+  if exists('t:NERDTreeBufNr') && bufwinnr(t:NERDTreeBufNr) != -1
+    exe bufwinnr(t:NERDTreeBufNr) . 'wincmd c'
+    unlet t:NERDTreeBufNr
+  else
+    NERDTreeToggle
+    let t:NERDTreeBufNr = bufnr('NERD_tree_1')
+  endif
+endfunction
+
+nnoremap <silent> <Leader>e :call ToggleNetrw()<CR>
+nnoremap <silent> <Leader>E :call ToggleNERDTree()<CR>
+nnoremap <silent> <Leader>nt :NERDTreeFind<CR>
+
+nmap <Leader>s <Plug>(easymotion-s2)
+
+nmap <Leader>w :w<CR>
+nmap <Leader>q :q<CR>
 nmap <Leader>q! :q!<CR>
 nmap <Leader>wq :wq<CR>
 
-" ── Corrector ortográfico en español ──────────────────────────
 nmap <Leader>orto :setlocal spell! spelllang=es<CR>
 
-" ── COC (autocompletado y navegación de código) ───────────────
 nmap <silent> gd <Plug>(coc-definition)
 nmap <silent> gy <Plug>(coc-type-definition)
 nmap <silent> gi <Plug>(coc-implementation)
 nmap <silent> gr <Plug>(coc-references)
-nmap <Leader>gs :CocSearch
-nmap <Leader>fs :FZF<CR>
 
-" ── Utilidades ────────────────────────────────────────────────
-nnoremap <F5>  :!python %:p<CR>  " Ejecutar archivo Python activo con F5
-imap ii <ESC>                    " Salir de modo inserción escribiendo 'ii'
+nmap <Leader>gs :CocSearch 
+nmap <Leader>fs :FZF<CR>
+nnoremap <F5> :!python %:p<CR>
+:imap ii <ESC>
+
+autocmd BufEnter * if (winnr('$') == 1 && (exists('b:NERDTree') || &filetype ==# 'netrw')) | q | endif

@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""
+Skill: icloud_tagger
+Aplica Finder Tags (macOS) a las carpetas de nivel raíz de iCloud Drive
+según el mapeo definido en config/icloud_tags_map.json. Usa el binario
+`tag` (jdberry/tag, instalado via brew) para leer/escribir tags sin
+tocar RAM de MLX ni servicios de Hermes.
+"""
+from __future__ import annotations
+import json
+import subprocess
+from pathlib import Path
+from datetime import datetime
+
+from .base import Skill
+
+CONFIG_PATH = Path(__file__).parent / "config" / "icloud_tags_map.json"
+LOG_PATH = Path.home() / "Documents/dotfiles/hermes/progress" / "icloud_tagger.log"
+
+
+def _run(cmd: list[str]) -> str:
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"Comando falló: {' '.join(cmd)} -> {result.stderr.strip()}")
+    return result.stdout.strip()
+
+
+def _tags_existentes(ruta: Path) -> set[str]:
+    salida = _run(["tag", "-N", "-l", str(ruta)])
+    return {t.strip() for t in salida.split(",") if t.strip()} if salida else set()
+
+
+class SkillClass(Skill):
+    name = "icloud_tagger"
+    description = "Aplica Finder Tags de macOS a carpetas raíz de iCloud Drive según mapeo JSON."
+
+    async def run(self, input_text: str = "", **kwargs) -> str:
+        if not CONFIG_PATH.exists():
+            return f"❌ No existe config: {CONFIG_PATH}"
+
+        cfg = json.loads(CONFIG_PATH.read_text())
+        root = Path(cfg["icloud_root"]).expanduser()
+        if not root.exists():
+            return f"❌ Ruta iCloud no encontrada: {root}"
+
+        aplicados, saltados, errores = [], [], []
+
+        for grupo in cfg["mapeo"]:
+            etiqueta = grupo["tag"]
+            for nombre_carpeta in grupo["carpetas"]:
+                ruta = root / nombre_carpeta
+                if not ruta.exists():
+                    errores.append(f"{nombre_carpeta} (no existe)")
+                    continue
+                try:
+                    existentes = _tags_existentes(ruta)
+                    if etiqueta in existentes:
+                        saltados.append(nombre_carpeta)
+                        continue
+                    _run(["tag", "-a", etiqueta, str(ruta)])
+                    aplicados.append(f"{nombre_carpeta} → {etiqueta}")
+                except RuntimeError as e:
+                    errores.append(f"{nombre_carpeta} ({e})")
+
+        resumen = (
+            f"✅ Aplicados: {len(aplicados)} | ⏳ Ya tenían tag: {len(saltados)} | "
+            f"⚠️ Errores: {len(errores)}\n"
+            + "\n".join(aplicados)
+        )
+        if errores:
+            resumen += "\n\n⚠️ Errores:\n" + "\n".join(errores)
+
+        LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with LOG_PATH.open("a") as f:
+            f.write(f"[{datetime.now().isoformat()}]\n{resumen}\n\n")
+
+        return resumen

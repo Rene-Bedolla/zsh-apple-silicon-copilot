@@ -39,7 +39,7 @@ async def main() -> None:
     skill = skills[name]
     # Leer texto desde stdin
     input_text = sys.stdin.read()
-    if not input_text.strip():
+    if not input_text.strip() and name != "icloud_tagger":
         print("No se recibió texto por stdin.")
         return
 

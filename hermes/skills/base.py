@@ -58,7 +58,7 @@ def load_skills() -> Dict[str, Skill]:
         if path.name in {"__init__.py", "base.py"}:
             continue
 
-        module_name = f"skills.{path.stem}"
+        module_name = f"hermes.skills.{path.stem}"
         try:
             module = import_module(module_name)
         except Exception as e:

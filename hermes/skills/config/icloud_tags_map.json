@@ -1,0 +1,52 @@
+{
+  "icloud_root": "~/Library/Mobile Documents/com~apple~CloudDocs",
+  "mapeo": [
+    {
+      "tag": "Institucional",
+      "carpetas": [
+        "INPI"
+      ]
+    },
+    {
+      "tag": "Audio-Música",
+      "carpetas": [
+        "Podcast y audiolibros"
+      ]
+    },
+    {
+      "tag": "Dev-Automatización",
+      "carpetas": [
+        "Developer",
+        "scripts"
+      ]
+    },
+    {
+      "tag": "Creación-Diseño",
+      "carpetas": [
+        "Pictures"
+      ]
+    },
+    {
+      "tag": "Referencia-Sistema",
+      "carpetas": [
+        "Plantillas",
+        "Safari"
+      ]
+    },
+    {
+      "tag": "Personal-Ocio",
+      "carpetas": [
+        "Mangas",
+        "Games",
+        "Familia",
+        "Salud"
+      ]
+    },
+    {
+      "tag": "Transitorio",
+      "carpetas": [
+        "Downloads"
+      ]
+    }
+  ]
+}
