@@ -1,5 +1,5 @@
 CONTEXTO HERMES CONSOLIDADO
-Generado: 2026-07-20 20:59:42
+Generado: 2026-08-25 18:51:34
 Host: Mac-mini.local | Usuario: ren
 Modo: equilibrado
 
@@ -1741,7 +1741,7 @@ known_plugin_toolsets:
 --- FIN: /Users/ren/.hermes/config.yaml ---
 --- ARCHIVO: /Users/ren/.hermes/channel_directory.json ---
 {
-  "updated_at": "2026-07-20T20:57:44.163540",
+  "updated_at": "2026-08-25T18:48:42.748899",
   "platforms": {
     "telegram": [
       {
@@ -1754,7 +1754,7 @@ known_plugin_toolsets:
   }
 }--- FIN: /Users/ren/.hermes/channel_directory.json ---
 --- ARCHIVO: /Users/ren/.hermes/gateway_state.json ---
-{"pid":22792,"kind":"hermes-gateway","argv":["/Users/ren/.hermes/hermes-agent/hermes_cli/main.py","gateway","run","--replace"],"start_time":178442300234,"gateway_state":"running","exit_reason":null,"restart_requested":false,"active_agents":0,"platforms":{"telegram":{"state":"connected","error_code":null,"error_message":null,"updated_at":"2026-07-19T01:03:25.118366+00:00"},"whatsapp":{"state":"connected","error_code":null,"error_message":null,"updated_at":"2026-05-22T23:57:53.746066+00:00"}},"updated_at":"2026-07-19T01:03:25.134141+00:00"}--- FIN: /Users/ren/.hermes/gateway_state.json ---
+{"pid":793,"kind":"hermes-gateway","argv":["/Users/ren/.hermes/hermes-agent/hermes_cli/main.py","gateway","run","--replace"],"start_time":178769994351,"gateway_state":"running","exit_reason":null,"restart_requested":false,"active_agents":0,"platforms":{"telegram":{"state":"connected","error_code":null,"error_message":null,"updated_at":"2026-08-25T23:19:33.606936+00:00","writer_pid":793,"writer_start_time":178769994351},"whatsapp":{"state":"connected","error_code":null,"error_message":null,"updated_at":"2026-05-22T23:57:53.746066+00:00"}},"updated_at":"2026-08-25T23:19:33.611209+00:00"}--- FIN: /Users/ren/.hermes/gateway_state.json ---
 --- ARCHIVO: /Users/ren/.hermes/cron/jobs.json ---
 {
   "jobs": [
@@ -1778,15 +1778,15 @@ known_plugin_toolsets:
       "schedule_display": "0 7 * * *",
       "repeat": {
         "times": null,
-        "completed": 68
+        "completed": 104
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-04T18:00:41.085585-06:00",
-      "next_run_at": "2026-07-21T07:00:00-06:00",
-      "last_run_at": "2026-07-20T07:01:25.065281-06:00",
+      "next_run_at": "2026-08-26T07:00:00-06:00",
+      "last_run_at": "2026-08-25T07:00:38.767862-06:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -1794,12 +1794,13 @@ known_plugin_toolsets:
       "origin": null,
       "enabled_toolsets": null,
       "workdir": null,
-      "fire_claim": null
+      "fire_claim": null,
+      "failure_streak": 0
     },
     {
       "id": "efcb12b58703",
       "name": "resumen-diario",
-      "prompt": "Ejecuta el resumen diario desde el script local y env\u00edalo a Telegram.",
+      "prompt": "Ejecuta el resumen diario desde el script local y envíalo a Telegram.",
       "skills": [],
       "skill": null,
       "model": null,
@@ -1816,26 +1817,27 @@ known_plugin_toolsets:
       "schedule_display": "0 8 * * *",
       "repeat": {
         "times": null,
-        "completed": 60
+        "completed": 96
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-19T15:19:31.564865-06:00",
-      "next_run_at": "2026-07-21T08:00:00-06:00",
-      "last_run_at": "2026-07-20T08:01:21.155618-06:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-08-26T08:00:00-06:00",
+      "last_run_at": "2026-08-25T08:00:31.629612-06:00",
+      "last_status": "error",
+      "last_error": "Script exited with code 2",
       "last_delivery_error": null,
       "deliver": "telegram",
       "origin": null,
       "enabled_toolsets": null,
       "workdir": null,
-      "fire_claim": null
+      "fire_claim": null,
+      "failure_streak": 4
     }
   ],
-  "updated_at": "2026-07-20T08:01:21.157048-06:00"
+  "updated_at": "2026-08-25T08:00:31.631296-06:00"
 }--- FIN: /Users/ren/.hermes/cron/jobs.json ---
 --- ARCHIVO: /Users/ren/.hermes/memories/USER.md ---
 User has Mac mini M4 with 16GB RAM and 512GB SSD, asking about local model recommendations for Hermes Agent testing.
@@ -1850,18 +1852,18 @@ El usuario guarda todas sus notas importantes en formato Markdown en la carpeta:
 §
 El usuario tiene una estructura de carpetas detallada para su vault de Obsidian organizada por áreas: 100-DIARIO, 200-REFLEXIONES, 300-HÁBITOS, 400-AREAS (con subáreas como SALUD, FAMILIA, FINANZAS, CIENCIA, CLASSROOM, COMPUTER-DEVELOPMENT, MATEMÁTICAS, DESIGN), 500-PROYECTOS, 600-iCloud y 901-PLANTILLAS. Actualmente tiene 61 notas en su carpeta de Notas/notas (inbox) que requieren clasificación.--- FIN: /Users/ren/.hermes/memories/USER.md ---
 -- hermes --version --
-Hermes Agent v0.18.2 (2026.7.7.2) · upstream d8fd45e9
+Hermes Agent v0.20.4 (2026.8.18) · upstream 9ef9b2d2
 Install directory: /Users/ren/.hermes/hermes-agent
 Install method: git
 Python: 3.11.15
 OpenAI SDK: 2.24.0
-Up to date
+Update available: 1013 commits behind — run 'hermes update'
 
 -- hermes gateway status --
 Launchd plist: /Users/ren/Library/LaunchAgents/ai.hermes.gateway.plist
 ⚠ Service definition is stale relative to the current Hermes install
   Run: hermes gateway start
-✓ Gateway is supervised by launchd (PID 22792)
+✓ Gateway is supervised by launchd (PID 793)
   Auto-start at login and auto-restart on crash are available.
 
 ================================================================
@@ -1871,6 +1873,7 @@ Launchd plist: /Users/ren/Library/LaunchAgents/ai.hermes.gateway.plist
 /Users/ren/Documents/dotfiles/hermes/__init__.py
 /Users/ren/Documents/dotfiles/hermes/.DS_Store
 /Users/ren/Documents/dotfiles/hermes/AGENTS.md
+/Users/ren/Documents/dotfiles/hermes/agents/.DS_Store
 /Users/ren/Documents/dotfiles/hermes/agents/archivist/README.md
 /Users/ren/Documents/dotfiles/hermes/agents/devbot/README.md
 /Users/ren/Documents/dotfiles/hermes/agents/devops-harness/README.md
@@ -1886,6 +1889,7 @@ Launchd plist: /Users/ren/Library/LaunchAgents/ai.hermes.gateway.plist
 /Users/ren/Documents/dotfiles/hermes/orchestrator_cli.py
 /Users/ren/Documents/dotfiles/hermes/privado/.gitkeep
 /Users/ren/Documents/dotfiles/hermes/privado/openrouter.env
+/Users/ren/Documents/dotfiles/hermes/progress/.DS_Store
 /Users/ren/Documents/dotfiles/hermes/progress/.gitkeep
 /Users/ren/Documents/dotfiles/hermes/progress/explorer/H-001_20260505_092936.md
 /Users/ren/Documents/dotfiles/hermes/progress/explorer/H-001_20260505_093658.md
@@ -1913,6 +1917,9 @@ Launchd plist: /Users/ren/Library/LaunchAgents/ai.hermes.gateway.plist
 /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260718-133043.txt
 /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260720-205145.txt
 /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260720-205942.txt
+/Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260720-212230.txt
+/Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260730-133145.txt
+/Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260825-185134.txt
 /Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-05-19.md
 /Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-05-20.md
 /Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-05-21.md
@@ -1962,6 +1969,33 @@ Launchd plist: /Users/ren/Library/LaunchAgents/ai.hermes.gateway.plist
 /Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-13.md
 /Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-14.md
 /Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-18.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-21.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-22.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-23.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-24.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-25.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-26.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-28.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-29.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-07-30.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-01.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-02.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-03.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-04.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-05.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-06.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-07.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-08.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-09.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-10.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-11.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-12.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-13.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-14.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-15.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-16.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-17.md
+/Users/ren/Documents/dotfiles/hermes/resumenes/resumen-2026-08-18.md
 /Users/ren/Documents/dotfiles/hermes/scripts/.DS_Store
 /Users/ren/Documents/dotfiles/hermes/scripts/chat_qwen.py
 /Users/ren/Documents/dotfiles/hermes/scripts/dashboard-start.sh
@@ -1970,10 +2004,13 @@ Launchd plist: /Users/ren/Library/LaunchAgents/ai.hermes.gateway.plist
 /Users/ren/Documents/dotfiles/hermes/scripts/recuperar-contexto-hermes.sh
 /Users/ren/Documents/dotfiles/hermes/scripts/resumen_diario.py
 /Users/ren/Documents/dotfiles/hermes/skills/__init__.py
+/Users/ren/Documents/dotfiles/hermes/skills/.DS_Store
 /Users/ren/Documents/dotfiles/hermes/skills/base.py
+/Users/ren/Documents/dotfiles/hermes/skills/config/icloud_tags_map.json
 /Users/ren/Documents/dotfiles/hermes/skills/proposals/2026-06-05-archivist-session-consolidation.md
 /Users/ren/Documents/dotfiles/hermes/skills/run_skill.py
 /Users/ren/Documents/dotfiles/hermes/skills/skill_buscar_cerebro.py
+/Users/ren/Documents/dotfiles/hermes/skills/skill_icloud_tagger.py
 /Users/ren/Documents/dotfiles/hermes/skills/skill_procesar_inbox_obsidian.py
 /Users/ren/Documents/dotfiles/hermes/skills/skill_resumen.py
 /Users/ren/Documents/dotfiles/hermes/skills/skill_traducir.py
@@ -2000,10 +2037,13 @@ Launchd plist: /Users/ren/Library/LaunchAgents/ai.hermes.gateway.plist
 /Users/ren/.hermes/config.yaml.bak.20260504_172152
 /Users/ren/.hermes/config.yaml.bak.20260504_172206
 /Users/ren/.hermes/config.yaml.bak.20260504_172349
+/Users/ren/.hermes/cron/.fire-b82c99bc71cc5711aa0e2cf080ae1b11.lock
+/Users/ren/.hermes/cron/.fire-c215b87f136a52299143f2a35499ca30.lock
 /Users/ren/.hermes/cron/.jobs.lock
 /Users/ren/.hermes/cron/.tick.lock
 /Users/ren/.hermes/cron/executions.db
 /Users/ren/.hermes/cron/jobs.json
+/Users/ren/.hermes/cron/notepad.db
 /Users/ren/.hermes/cron/ticker_heartbeat
 /Users/ren/.hermes/cron/ticker_last_success
 /Users/ren/.hermes/desktop-build-stamp.json
@@ -2012,11 +2052,14 @@ Launchd plist: /Users/ren/Library/LaunchAgents/ai.hermes.gateway.plist
 /Users/ren/.hermes/gateway.pid
 /Users/ren/.hermes/hermes-setup
 /Users/ren/.hermes/kanban.db
+/Users/ren/.hermes/kanban.db-shm
+/Users/ren/.hermes/kanban.db-wal
 /Users/ren/.hermes/kanban.db.dispatch.lock
 /Users/ren/.hermes/kanban.db.init.lock
 /Users/ren/.hermes/kanban/.dispatcher.lock
 /Users/ren/.hermes/memories/USER.md
 /Users/ren/.hermes/memories/USER.md.lock
+/Users/ren/.hermes/models_dev_cache.etag
 /Users/ren/.hermes/models_dev_cache.json
 /Users/ren/.hermes/node/CHANGELOG.md
 /Users/ren/.hermes/node/LICENSE
@@ -2038,17 +2081,22 @@ Launchd plist: /Users/ren/Library/LaunchAgents/ai.hermes.gateway.plist
 /Users/ren/.hermes/state.db-shm
 /Users/ren/.hermes/state.db-wal
 /Users/ren/.hermes/state/gateway.heartbeat
+/Users/ren/.hermes/state/gateway.lifecycle.json
 /Users/ren/.hermes/status.json
+/Users/ren/.hermes/web-ui-build-stamp.json
 
 ================================================================
 ## 4. SKILLS Y MEMORIA
 ================================================================
 -- skills/ (archivos relevantes) --
 /Users/ren/Documents/dotfiles/hermes/skills/__init__.py
+/Users/ren/Documents/dotfiles/hermes/skills/.DS_Store
 /Users/ren/Documents/dotfiles/hermes/skills/base.py
+/Users/ren/Documents/dotfiles/hermes/skills/config/icloud_tags_map.json
 /Users/ren/Documents/dotfiles/hermes/skills/proposals/2026-06-05-archivist-session-consolidation.md
 /Users/ren/Documents/dotfiles/hermes/skills/run_skill.py
 /Users/ren/Documents/dotfiles/hermes/skills/skill_buscar_cerebro.py
+/Users/ren/Documents/dotfiles/hermes/skills/skill_icloud_tagger.py
 /Users/ren/Documents/dotfiles/hermes/skills/skill_procesar_inbox_obsidian.py
 /Users/ren/Documents/dotfiles/hermes/skills/skill_resumen.py
 /Users/ren/Documents/dotfiles/hermes/skills/skill_traducir.py
@@ -2125,7 +2173,7 @@ def load_skills() -> Dict[str, Skill]:
         if path.name in {"__init__.py", "base.py"}:
             continue
 
-        module_name = f"skills.{path.stem}"
+        module_name = f"hermes.skills.{path.stem}"
         try:
             module = import_module(module_name)
         except Exception as e:
@@ -2192,7 +2240,7 @@ async def main() -> None:
     skill = skills[name]
     # Leer texto desde stdin
     input_text = sys.stdin.read()
-    if not input_text.strip():
+    if not input_text.strip() and name != "icloud_tagger":
         print("No se recibió texto por stdin.")
         return
 
@@ -2298,6 +2346,149 @@ class BuscarCerebroSkill(Skill):
 # Alias legible para el registrador automático
 SkillClass = BuscarCerebroSkill
 --- END: /Users/ren/Documents/dotfiles/hermes/skills/skill_buscar_cerebro.py ---
+--- BEGIN: /Users/ren/Documents/dotfiles/hermes/skills/skill_icloud_tagger.py ---
+#!/usr/bin/env python3
+"""
+Skill: icloud_tagger
+Audita y, bajo solicitud explícita, aplica Finder Tags a carpetas raíz de iCloud Drive.
+Uso seguro:
+  printf 'audit\n' | python3 -m hermes.skills.run_skill icloud_tagger
+  printf 'apply\n' | python3 -m hermes.skills.run_skill icloud_tagger
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+from datetime import datetime
+from pathlib import Path
+
+from .base import Skill
+
+CONFIG_PATH = Path(__file__).parent / "config" / "icloud_tags_map.json"
+LOG_PATH = Path.home() / "Documents/dotfiles/hermes/progress" / "icloud_tagger.log"
+TAG_TIMEOUT_SECONDS = 10
+
+
+def _run(cmd: list[str]) -> str:
+    try:
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=TAG_TIMEOUT_SECONDS,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(
+            f"timeout después de {TAG_TIMEOUT_SECONDS}s: {' '.join(cmd)}"
+        ) from exc
+
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"comando falló: {' '.join(cmd)} -> {result.stderr.strip()}"
+        )
+    return result.stdout.strip()
+
+
+def _tags_existentes(ruta: Path) -> set[str]:
+    salida = _run(["tag", "-N", "-l", str(ruta)])
+    return {item.strip() for item in salida.split(",") if item.strip()} if salida else set()
+
+
+class ICloudTaggerSkill(Skill):
+    name = "icloud_tagger"
+    description = "Audita o aplica Finder Tags a carpetas raíz de iCloud Drive usando un mapeo JSON."
+
+    async def run(self, input_text: str = "", **kwargs) -> str:
+        modo = input_text.strip().lower() or "audit"
+
+        if modo not in {"audit", "apply"}:
+            return "❌ Modo no válido. Usa exactamente: audit o apply."
+
+        if not CONFIG_PATH.exists():
+            return f"❌ No existe config: {CONFIG_PATH}"
+
+        try:
+            cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            return f"❌ JSON inválido en {CONFIG_PATH}: {exc}"
+
+        root = Path(cfg["icloud_root"]).expanduser()
+        if not root.is_dir():
+            return f"❌ Ruta iCloud no encontrada: {root}"
+
+        correctas: list[str] = []
+        sin_tag: list[str] = []
+        distintas: list[str] = []
+        aplicadas: list[str] = []
+        errores: list[str] = []
+
+        for grupo in cfg["mapeo"]:
+            etiqueta_esperada = grupo["tag"]
+
+            for nombre_carpeta in grupo["carpetas"]:
+                ruta = root / nombre_carpeta
+                print(f"→ Revisando: {nombre_carpeta}", flush=True)
+
+                if not ruta.is_dir():
+                    errores.append(f"{nombre_carpeta}: carpeta no encontrada")
+                    continue
+
+                try:
+                    existentes = _tags_existentes(ruta)
+                except RuntimeError as exc:
+                    errores.append(f"{nombre_carpeta}: {exc}")
+                    continue
+
+                if etiqueta_esperada in existentes:
+                    correctas.append(nombre_carpeta)
+                    continue
+
+                actual = ", ".join(sorted(existentes)) if existentes else "sin etiqueta"
+                if modo == "apply":
+                    try:
+                        _run(["tag", "-a", etiqueta_esperada, str(ruta)])
+                        aplicadas.append(f"{nombre_carpeta} → {etiqueta_esperada}")
+                    except RuntimeError as exc:
+                        errores.append(f"{nombre_carpeta}: {exc}")
+                elif existentes:
+                    distintas.append(
+                        f"{nombre_carpeta}: tiene [{actual}], esperaba [{etiqueta_esperada}]"
+                    )
+                else:
+                    sin_tag.append(
+                        f"{nombre_carpeta}: espera [{etiqueta_esperada}]"
+                    )
+
+        resumen = [
+            f"Modo: {modo}",
+            f"✅ Correctas: {len(correctas)}",
+            f"⏳ Sin etiqueta: {len(sin_tag)}",
+            f"🔶 Etiqueta distinta: {len(distintas)}",
+            f"✳️ Aplicadas: {len(aplicadas)}",
+            f"⚠️ Errores/timeout: {len(errores)}",
+        ]
+
+        if sin_tag:
+            resumen.extend(["", "SIN ETIQUETA:", *sin_tag])
+        if distintas:
+            resumen.extend(["", "ETIQUETA DISTINTA:", *distintas])
+        if aplicadas:
+            resumen.extend(["", "APLICADAS:", *aplicadas])
+        if errores:
+            resumen.extend(["", "ERRORES/TIMEOUT:", *errores])
+
+        resultado = "\n".join(resumen)
+        LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with LOG_PATH.open("a", encoding="utf-8") as log:
+            log.write(f"[{datetime.now().isoformat(timespec='seconds')}]\n")
+            log.write(resultado)
+            log.write("\n\n")
+
+        return resultado
+
+
+SkillClass = ICloudTaggerSkill
+--- END: /Users/ren/Documents/dotfiles/hermes/skills/skill_icloud_tagger.py ---
 --- BEGIN: /Users/ren/Documents/dotfiles/hermes/skills/skill_procesar_inbox_obsidian.py ---
 #!/usr/bin/env python3
 """
@@ -3803,34 +3994,33 @@ exec "$MLX_PYTHON" -m mlx_lm.server \
 ================================================================
 ## 7. HISTORIAL RECIENTE
 ================================================================
-## 2026-06-17 15:21:28 — init.sh
+  - `~/.hermes/auth.json`
+  - `~/Library/LaunchAgents/ai.hermes.gateway.plist`
 
-- resultado: 11 OK, 0 WARN, 0 FAIL
-- mlx: up=true, modelos=[mlx-community/Qwen3-4B-4bit, mlx-community/Qwen3.5-4B-OptiQ-4bit, mlx-community/Qwen3-VL-4B-Instruct-4bit, mlx-community/Qwen3-8B-4bit]
-- hermes_agent: installed=true
-- telegram_gateway: up=true
+### Cambios aplicados
+- Se confirmó que el cron real usa `~/Documents/dotfiles/hermes/resumen_diario.py`.
+- Se eliminó la duplicidad funcional de `hermes/scripts/resumen_diario.py`, dejándolo como wrapper mínimo.
+- Se dejó `hermes/skills/skill_resumen.py` como implementación canónica.
+- Se mantuvo `hermes/skills/skillresumen.py` solo como shim/alias de compatibilidad.
+- Se regeneró la definición launchd del gateway con `hermes gateway start`.
 
-## 2026-06-17 15:36:03 — init.sh
+### Validación
+- `python3 resumen_diario.py` respondió correctamente con resumen estructurado.
+- La importación de `ResumenTextoSkill` funcionó correctamente.
+- `hermes gateway status` confirmó:
+  - definición coincidente con la instalación actual,
+  - servicio supervisado por launchd,
+  - autoarranque y autoreinicio disponibles.
+- `hermes` respondió normalmente en prueba de chat.
+- `git status --short` quedó limpio en la rama `main`.
 
-- resultado: 11 OK, 0 WARN, 0 FAIL
-- mlx: up=true, modelos=[mlx-community/Qwen3.5-4B-OptiQ-4bit, mlx-community/Qwen3-VL-4B-Instruct-4bit, mlx-community/Qwen3-4B-4bit]
-- hermes_agent: installed=true
-- telegram_gateway: up=true
+### Incidencias observadas
+- Se detectó un clon accidental anidado dentro de `~/Documents/dotfiles/zsh-apple-silicon-copilot/`; se movió fuera del repo principal.
+- Se detectó ruido de archivos compilados `__pycache__/` / `*.pyc`; conviene excluirlos en `.gitignore` en una limpieza posterior.
 
-## 2026-06-17 15:43:05 — init.sh
-
-- resultado: 11 OK, 0 WARN, 0 FAIL
-- mlx: up=true, modelos=[mlx-community/Qwen3.5-4B-OptiQ-4bit, mlx-community/Qwen3-VL-4B-Instruct-4bit, mlx-community/Qwen3-4B-4bit]
-- hermes_agent: installed=true
-- telegram_gateway: up=true
-
-## 2026-06-18 08:00:13 — resumen-diario
-
-- resultado: ok
-- canal: telegram
-- origen: cron
-- nota: resumen diario generado y entregado correctamente
-
+### Estado final
+Sistema estable, gateway alineado con Hermes actual, repo limpio en `main`, snapshot y rollback documentados.
+=======
 ## 2026-06-20 08:00:18 — resumen-diario
 
 - resultado: ok
@@ -3983,23 +4173,24 @@ exec "$MLX_PYTHON" -m mlx_lm.server \
 - estado: pausado temporalmente
 - motivo: no se utiliza por ahora
 - acción: wrapper y script neutralizados
+>>>>>>> cd9e543 (snapshot: estado previo a hardening de Hermes 2026-07-18)
 
 ================================================================
 ## 8. RESUMEN DE CAMBIOS RECIENTES
 ================================================================
 -- Archivos más grandes del harness (evita binarios y cachés) --
+     196 KB  /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260825-185134.txt
+     152 KB  /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260730-133145.txt
+     152 KB  /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260720-212230.txt
      152 KB  /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260718-133043.txt
+     148 KB  /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260720-205942.txt
      148 KB  /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260720-205145.txt
-     140 KB  /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260720-205942.txt
       24 KB  /Users/ren/Documents/dotfiles/hermes/dashboard.py
       16 KB  /Users/ren/Documents/dotfiles/hermes/history.md
       16 KB  /Users/ren/Documents/dotfiles/hermes/agents/orchestrator.py
       12 KB  /Users/ren/Documents/dotfiles/hermes/AGENTS.md
+      12 KB  /Users/ren/Documents/dotfiles/hermes/.DS_Store
        8 KB  /Users/ren/Documents/dotfiles/hermes/SOUL.md
-       8 KB  /Users/ren/Documents/dotfiles/hermes/skills/skill_resumen.py
-       8 KB  /Users/ren/Documents/dotfiles/hermes/skills/skill_procesar_inbox_obsidian.py
-       8 KB  /Users/ren/Documents/dotfiles/hermes/scripts/resumen_diario.py
-       8 KB  /Users/ren/Documents/dotfiles/hermes/scripts/recuperar-contexto-hermes.sh
 
 -- Archivos más grandes de ~/.hermes (evita binarios, cachés y sesiones) --
   110272 KB  /Users/ren/.hermes/node/bin/node
@@ -4244,6 +4435,7 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="/Applications/calibre.app/Contents/MacOS:$PATH"
 --- FIN: /Users/ren/Documents/dotfiles/.zshrc ---
 -- privado/ (solo inventario, sin credenciales ni blobs) --
+/Users/ren/Documents/dotfiles/privado/.DS_Store
 /Users/ren/Documents/dotfiles/privado/.vimrc_NAS
 /Users/ren/Documents/dotfiles/privado/.zshrc_NAS
 /Users/ren/Documents/dotfiles/privado/.zshrc.seguro
@@ -4262,4 +4454,4 @@ export PATH="/Applications/calibre.app/Contents/MacOS:$PATH"
 - Se priorizan estado, config, scripts y memoria útil.
 - Los módulos Python se capturan en las primeras 220 líneas para mantener el txt útil.
 
-FIN DEL CONTEXTO: /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260720-205942.txt
+FIN DEL CONTEXTO: /Users/ren/Documents/dotfiles/hermes/resumenes/contexto-hermes-20260825-185134.txt
