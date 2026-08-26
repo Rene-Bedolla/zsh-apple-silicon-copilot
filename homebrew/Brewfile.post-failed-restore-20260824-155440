@@ -1,0 +1,226 @@
+tap "homebrew-ffmpeg/ffmpeg"
+tap "homebrew/core"
+tap "homebrew/services"
+tap "microsoft/mssql-release", "https://github.com/Microsoft/homebrew-mssql-release"
+tap "romkatv/powerlevel10k"
+# Perceptual video quality assessment based on multi-method fusion
+brew "libvmaf"
+# Codec library for encoding and decoding AV1 video streams
+brew "aom"
+# Library for manipulating PNG images
+brew "libpng"
+# Programmable completion for Bash 3.2
+brew "bash-completion"
+# Mozilla CA certificate store
+brew "ca-certificates"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Generic-purpose lossless compression algorithm by Google
+brew "brotli"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
+# Software library to render fonts
+brew "freetype"
+# C string library for manipulating Unicode strings
+brew "libunistring"
+# GNU internationalization (i18n) and localization (l10n) library
+brew "gettext"
+# XML-based font configuration API for X Windows
+brew "fontconfig"
+# Perl compatible regular expressions library with a new API
+brew "pcre2"
+# Core application library for C
+brew "glib"
+# X.Org: Protocol Headers
+brew "xorgproto"
+# X.Org: A Sample Authorization Protocol for X
+brew "libxau"
+# X.Org: X Display Manager Control Protocol library
+brew "libxdmcp"
+# X.Org: Interface to the X Window System protocol
+brew "libxcb"
+# X.Org: Core X11 protocol client library
+brew "libx11"
+# X.Org: Library for common extensions to the X11 protocol
+brew "libxext"
+# X.Org: Library for the Render Extension to the X11 protocol
+brew "libxrender"
+# Real-time data compression library
+brew "lzo"
+# Low-level library for pixel manipulation
+brew "pixman"
+# Vector graphics library with cross-device output support
+brew "cairo"
+# Calendar for the command-line
+brew "carl"
+# Mozilla CA bundle for Python
+brew "certifi"
+# C parser in Python
+brew "pycparser"
+# C Foreign Function Interface for Python
+brew "cffi"
+# Cross-platform make
+brew "cmake"
+# Cryptographic recipes and primitives for Python
+brew "cryptography"
+# AV1 decoder targeted to be small and fast
+brew "dav1d"
+# Modern, maintained replacement for ls
+brew "eza"
+# Like neofetch, but much faster because written mostly in C
+brew "fastfetch"
+# General-purpose data compression with high compression ratio
+brew "xz"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Implementation of the Unicode BiDi algorithm
+brew "fribidi"
+# Library and utilities for processing GIFs
+brew "giflib"
+# Smart font renderer for non-Roman scripts
+brew "graphite2"
+# OpenType text shaping engine
+brew "harfbuzz"
+# Performance-portable, length-agnostic SIMD with runtime dispatch
+brew "highway"
+# Library of 2D and 3D vector, matrix, and math operations
+brew "imath"
+# JPEG image codec that aids compression and decompression
+brew "jpeg-turbo"
+# Heavily optimized DEFLATE/zlib/gzip compression and decompression
+brew "libdeflate"
+# Extremely Fast Compression algorithm
+brew "lz4"
+# Zstandard is a real-time compression algorithm
+brew "zstd"
+# TIFF library and utilities
+brew "libtiff"
+# Color management engine supporting ICC profiles
+brew "little-cms2"
+# Image format providing lossless and lossy compression for web images
+brew "webp"
+# Open-source implementation of JPEG2000 Part-15 (or JPH or HTJ2K)
+brew "openjph"
+# High dynamic-range image file format
+brew "openexr"
+# New file format for still image compression
+brew "jpeg-xl"
+# Library for JPEG-2000 image manipulation
+brew "openjpeg"
+# NaCl networking and cryptography library
+brew "libsodium"
+# Port of OpenAI's Whisper model in C/C++
+brew "whisper-cpp"
+# Play, record, convert, and stream many audio and video codecs
+brew "ffmpeg-full"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# Git extension for versioning large files
+brew "git-lfs"
+# Render markdown on the CLI
+brew "glow"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Open-source build automation tool based on the Groovy and Kotlin DSL
+brew "gradle"
+# Improved top (interactive process viewer)
+brew "htop"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Library for encoding and decoding .avif files
+brew "libavif"
+# Palette quantization library extracted from pnquant2
+brew "libimagequant"
+# Library for complex text layout
+brew "libraqm"
+# LLM inference in C/C++
+brew "llama.cpp"
+# Fast and simple video downloader
+brew "lux"
+# Java-based project management
+brew "maven"
+# Library for decimal floating point arithmetic
+brew "mpdecimal"
+# Library for command-line editing
+brew "readline"
+# Command-line interface for SQLite
+brew "sqlite"
+# Unsupervised text tokenizer and detokenizer
+brew "sentencepiece"
+# Run LLMs with MLX
+brew "mlx-lm", link: false
+# Deep clean and optimize your Mac
+brew "mole"
+# Open source relational database management system
+brew "mysql"
+# Free (GNU) replacement for the Pico text editor
+brew "nano"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Port scanning utility for large networks
+brew "nmap"
+# Manage multiple Node.js versions
+brew "nvm"
+# Cryptography and SSL/TLS Toolkit
+# 7-Zip (high compression file archiver) implementation
+brew "p7zip"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Friendly PIL fork (Python Imaging Library)
+brew "pillow"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# Theme for zsh
+brew "powerlevel10k"
+# Data validation using Python type hints
+brew "pydantic"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.11"
+# Tools for and transforming and inspecting PDF files
+brew "qpdf"
+# Rsync for cloud storage
+brew "rclone"
+# Perl-powered file rename script with many helpful built-ins
+brew "rename"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# SMART hard drive monitoring
+brew "smartmontools"
+# SOund eXchange: universal sound sample translator
+brew "sox"
+# Manipulate and query tags on macOS files
+brew "tag"
+# Powerful free data recovery utility
+brew "testdisk"
+# Terminal multiplexer
+brew "tmux"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# Command-line unarchiving tools supporting multiple formats
+brew "unar"
+# Tracks most-used directories to make cd smarter
+brew "z"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# Colour picker
+cask "colorsnapper"
+# Manga and anime downloader and reader
+cask "hakuneko"
+# System monitoring app
+cask "istat-menus"
+# Tool to control external monitor brightness & volume
+cask "monitorcontrol"
+# Collaboration platform for API development
+cask "postman"
+# System monitor for the menu bar
+cask "stats"
+# AI image upscaler
+cask "upscayl"

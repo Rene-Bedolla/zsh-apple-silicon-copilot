@@ -1,4 +1,10 @@
 #!/opt/homebrew/opt/python@3.11/libexec/bin/python3
+"""
+Resumen diario minimalista para Hermes Agent.
+- Eliminado: debug en ~/Downloads.
+- Eliminado: escritura de resumen-YYYY-MM-DD.md en hermes/resumenes/.
+- Solo imprime el resumen (o fallback) a stdout para que el cron lo envíe a Telegram.
+"""
 from __future__ import annotations
 
 import json
@@ -12,15 +18,14 @@ import httpx
 MLX_URL = "http://127.0.0.1:8000/v1/chat/completions"
 DEFAULT_MODEL_ID = "mlx-community/Qwen3.5-4B-OptiQ-4bit"
 REQUIRED_HEADERS = ["## Resumen general", "## Puntos clave", "## Acciones sugeridas"]
-THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+THINK_BLOCK_RE = re.compile(r"", re.DOTALL | re.IGNORECASE)
 
 BASE_DIR = Path.home() / "Documents" / "dotfiles" / "hermes"
 RESUMENES_DIR = BASE_DIR / "resumenes"
-DOWNLOADS_DIR = Path.home() / "Downloads"
-DEBUG_PREFIX = "resumendiario_debug"
 
 
 def normalizar_resumen(texto: str) -> str:
+    """Valida y limpia el resumen generado por el modelo."""
     if not texto:
         return ""
 
@@ -37,14 +42,8 @@ def normalizar_resumen(texto: str) -> str:
     return ""
 
 
-def guardar_debug(nombre: str, contenido: str) -> Path:
-    DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
-    ruta = DOWNLOADS_DIR / nombre
-    ruta.write_text(contenido, encoding="utf-8")
-    return ruta
-
-
 def cargar_contexto() -> str:
+    """Carga los últimos 8 resúmenes de hermes/resumenes/ como contexto."""
     RESUMENES_DIR.mkdir(parents=True, exist_ok=True)
 
     archivos = sorted(
@@ -68,6 +67,7 @@ def cargar_contexto() -> str:
 
 
 def construir_payload(texto: str) -> dict:
+    """Construye el payload para el modelo MLX local."""
     instruccion = (
         "Eres un asistente ejecutivo. Responde solo en español. "
         "No muestres razonamiento interno, análisis, pasos, borradores, ni 'Thinking Process'. "
@@ -97,6 +97,7 @@ def construir_payload(texto: str) -> dict:
 
 
 def extraer_candidatos(data: dict) -> list[str]:
+    """Extrae posibles candidatos de resumen desde la respuesta del modelo."""
     choice = (data.get("choices") or [{}])[0]
     msg = choice.get("message") or {}
 
@@ -112,6 +113,7 @@ def extraer_candidatos(data: dict) -> list[str]:
 
 
 def fallback() -> str:
+    """Resumen fallback cuando el modelo no devuelve formato válido."""
     return (
         "## Resumen general\n"
         "- No se pudo obtener un resumen final válido.\n\n"
@@ -125,18 +127,12 @@ def fallback() -> str:
 
 
 def main() -> int:
+    """Ejecuta el flujo principal: contexto → modelo → validación → print."""
     now = datetime.now()
-    stamp = now.strftime("%Y%m%dT%H%M%S")
     fecha = now.strftime("%Y-%m-%d")
 
     texto = cargar_contexto()
-    guardar_debug(f"{DEBUG_PREFIX}_{stamp}_input.txt", texto)
-
     payload = construir_payload(texto)
-    guardar_debug(
-        f"{DEBUG_PREFIX}_{stamp}_payload.json",
-        json.dumps(payload, ensure_ascii=False, indent=2),
-    )
 
     try:
         with httpx.Client(
@@ -146,28 +142,19 @@ def main() -> int:
             resp.raise_for_status()
             data = resp.json()
     except Exception as e:
-        guardar_debug(f"{DEBUG_PREFIX}_{stamp}_error.txt", repr(e))
+        # Sin debug: solo fallback a stdout
         print(fallback())
         return 2
-
-    guardar_debug(
-        f"{DEBUG_PREFIX}_{stamp}_response.json",
-        json.dumps(data, ensure_ascii=False, indent=2),
-    )
 
     for candidato in extraer_candidatos(data):
         valido = normalizar_resumen(candidato)
         if valido:
             salida = valido.strip() + "\n"
-            ruta_resumen = RESUMENES_DIR / f"resumen-{fecha}.md"
-            ruta_resumen.write_text(salida, encoding="utf-8")
+            # Sin escritura en resumenes/: solo imprimir
             print(salida)
             return 0
 
-    guardar_debug(
-        f"{DEBUG_PREFIX}_{stamp}_invalid_preview.txt",
-        json.dumps(data, ensure_ascii=False, indent=2)[:12000],
-    )
+    # Sin debug: solo fallback a stdout
     print(fallback())
     return 2
 

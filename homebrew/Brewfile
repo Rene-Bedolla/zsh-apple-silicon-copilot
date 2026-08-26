@@ -1,6 +1,4 @@
 tap "homebrew-ffmpeg/ffmpeg"
-tap "homebrew/core"
-tap "homebrew/services"
 tap "microsoft/mssql-release", "https://github.com/Microsoft/homebrew-mssql-release"
 tap "romkatv/powerlevel10k"
 # Perceptual video quality assessment based on multi-method fusion
@@ -166,7 +164,6 @@ brew "nmap"
 # Manage multiple Node.js versions
 brew "nvm"
 # Cryptography and SSL/TLS Toolkit
-brew "openssl@1.1"
 # 7-Zip (high compression file archiver) implementation
 brew "p7zip"
 # Swiss-army knife of markup format conversion
